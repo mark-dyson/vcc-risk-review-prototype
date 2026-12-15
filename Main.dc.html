@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veteran Risk Review – Patient View</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#1f2933;background:#f2f4f7}
+button{font-family:inherit;cursor:pointer}
+a{color:#0b4f8a}a:hover{color:#083a66}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.tag-high{color:#7a3300;background:#fff0d9}
+.tag-mid{color:#0b3d6b;background:#e8f1fb}
+.tag-low{color:#3e4c59;background:#eceff3}
+.dom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #e4e8ee;border-radius:8px}
+.dom-high{background:#fff7ea}
+.dom-mid{background:#f1f7fd}
+.dom-low{background:#ffffff}
+.lvl{font-size:13px;font-weight:700;white-space:nowrap}
+.sig{display:table-cell;padding:12px;border-bottom:1px solid #e4e8ee;font-weight:600}
+.tone-high{color:#7a3300}
+.tone-mid{color:#0b3d6b}
+.tone-low{color:#3e4c59}
+</style>
+</helmet>
+<div style="min-height:1560px;background:#f2f4f7;font-family:'Inter',system-ui,sans-serif;color:#1f2933">
+
+<!-- Top bar -->
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 32px;background:#12263a;color:#ffffff">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.2px">Veteran Risk Review</div>
+<nav style="display:flex;flex-wrap:wrap;gap:4px;margin-left:16px">
+<a href="#" style="color:#ffffff;background:#1f4468;padding:10px 14px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600">Patient view</a>
+<a href="#" style="color:#d7e3ef;padding:10px 14px;text-decoration:none;font-size:14px">Review queue</a>
+<a href="#" style="color:#d7e3ef;padding:10px 14px;text-decoration:none;font-size:14px">Outreach tasks</a>
+<a href="#" style="color:#d7e3ef;padding:10px 14px;text-decoration:none;font-size:14px">Model governance</a>
+</nav>
+<div style="flex:1 1 200px"></div>
+<label for="q" style="position:absolute;left:-9999px">Search patients</label>
+<input id="q" type="text" placeholder="Search by name or last-4" style="width:240px;padding:10px 12px;border-radius:6px;border:1px solid #5b7a99;background:#1b3550;color:#ffffff;font-size:14px;font-family:inherit">
+<div style="font-size:13px;color:#d7e3ef">Reviewer: [CLINICIAN NAME], LCSW</div>
+</header>
+
+<!-- Synthetic data notice -->
+<div style="background:#e8f1fb;color:#0b3d6b;padding:8px 32px;font-size:13px;border-bottom:1px solid #c5d9ee">Concept mockup. All patient data shown is synthetic. Outputs are decision support for a clinician and are never an automated determination.</div>
+
+<main style="max-width:1296px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-direction:column;gap:20px">
+
+<!-- Patient banner -->
+<section style="background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<div style="flex:1 1 280px">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700">SAMPLE, Jordan A.</div>
+<div style="font-size:14px;color:#52606d;margin-top:4px">38 y/o · U.S. Army veteran · Enrollment priority group [PG]</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;flex:2 1 560px">
+<div><div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Primary care</div><div style="font-size:14px;font-weight:600;margin-top:2px">[PCP NAME]</div></div>
+<div><div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Mental health</div><div style="font-size:14px;font-weight:600;margin-top:2px">[MH PROVIDER]</div></div>
+<div><div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Last contact</div><div style="font-size:14px;font-weight:600;margin-top:2px">6 days ago · phone</div></div>
+<div><div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Preferred contact</div><div style="font-size:14px;font-weight:600;margin-top:2px">Text, then phone</div></div>
+</div>
+</section>
+
+<!-- Risk summary row -->
+<section style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+
+<div style="flex:1 1 420px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Current risk tier (self-directed harm)</div>
+<div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+<div style="background:#fff0d9;color:#7a3300;border:1px solid #f0b66b;border-radius:8px;padding:8px 14px;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700">Elevated</div>
+<div style="font-size:14px;color:#52606d">Clinical review recommended within 24 hours</div>
+</div>
+<!-- tier scale -->
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px">
+<div style="height:10px;border-radius:5px;background:#cfd8e3"></div>
+<div style="height:10px;border-radius:5px;background:#cfd8e3"></div>
+<div style="height:10px;border-radius:5px;background:#e8872a"></div>
+<div style="height:10px;border-radius:5px;background:#cfd8e3"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;font-size:12px;color:#52606d">
+<div>Routine</div><div>Watch</div><div style="color:#7a3300;font-weight:700">Elevated</div><div>Urgent</div>
+</div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid #e4e8ee;font-size:13px;line-height:1.5;color:#3e4c59">
+Tier combines structured screening results, utilization patterns and note-derived signals. It points a human reviewer to who needs attention first. It does not predict an event for any one person.
+</div>
+</div>
+
+<div style="flex:1 1 300px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Risk domains</div>
+<sc-for list="{{domains}}" as="d" hint-placeholder-count="3">
+<div class="{{d.rowClass}}">
+<div>
+<div style="font-size:14px;font-weight:600">{{d.name}}</div>
+<div style="font-size:12px;color:#52606d;margin-top:2px">{{d.note}}</div>
+</div>
+<div class="{{d.levelClass}}">{{d.level}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="flex:1 1 300px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Review status</div>
+<div style="font-size:15px;font-weight:600">Unreviewed · assigned to you</div>
+<div style="font-size:13px;color:#52606d">Flag raised 9 days ago after inpatient discharge. Review due: [SLA TARGET]</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+<button style="min-height:44px;border:0;border-radius:8px;background:#0b4f8a;color:#ffffff;font-size:14px;font-weight:600">Start clinical review</button>
+<button style="min-height:44px;border:1px solid #9aa8b8;border-radius:8px;background:#ffffff;color:#1f2933;font-size:14px;font-weight:600">Reassign to colleague</button>
+</div>
+<div style="font-size:12px;color:#52606d;margin-top:auto">Veterans Crisis Line reference: dial 988, then press 1.</div>
+</div>
+
+</section>
+
+<!-- Flags + right column -->
+<section style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+<!-- Flags -->
+<div style="flex:999 1 640px;min-width:0;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px">Why this patient is flagged</h2>
+<div style="font-size:13px;color:#52606d">6 contributing signals · every signal links to its source record</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+<sc-for list="{{flags}}" as="f" hint-placeholder-count="4">
+<div style="border:1px solid #d5dbe3;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:1 1 360px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span class="{{f.tagClass}}">{{f.weight}}</span>
+<span style="font-size:12px;color:#52606d">{{f.type}}</span>
+</div>
+<div style="font-size:15px;font-weight:600;margin-top:8px">{{f.title}}</div>
+<div style="font-size:13px;color:#3e4c59;margin-top:4px;line-height:1.5">{{f.detail}}</div>
+<div style="font-size:12px;color:#52606d;margin-top:8px">Source: <a href="#">{{f.source}}</a> · {{f.when}}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button style="min-height:44px;padding:0 14px;border:1px solid #9aa8b8;border-radius:8px;background:#ffffff;font-size:13px;font-weight:600;color:#1f2933">Confirm</button>
+<button style="min-height:44px;padding:0 14px;border:1px solid #9aa8b8;border-radius:8px;background:#ffffff;font-size:13px;font-weight:600;color:#1f2933">Dismiss with reason</button>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:16px;font-size:12px;color:#52606d;line-height:1.5">Dismissals require a reason code and are written to the audit log. Dismissed signals are used to monitor false-positive rates, not to suppress future flags for this patient.</div>
+</div>
+
+<!-- Right column -->
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px;min-width:0">
+
+<div style="background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px">Suggested next steps</h2>
+<div style="font-size:12px;color:#52606d;margin-top:4px">Clinician selects; nothing is sent automatically.</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 4px;font-size:14px;line-height:1.4;min-height:44px;box-sizing:border-box">
+<input type="checkbox" style="width:20px;height:20px;margin-top:1px;flex:none">
+<span>{{s.text}}</span>
+</label>
+</sc-for>
+</div>
+<button style="margin-top:12px;width:100%;min-height:44px;border:0;border-radius:8px;background:#0b4f8a;color:#ffffff;font-size:14px;font-weight:600">Create outreach task</button>
+</div>
+
+<div style="background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px">Safety plan</h2>
+<div style="display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin-top:12px;font-size:14px">
+<div style="color:#52606d">Safety plan on file</div><div style="font-weight:600">Yes</div>
+<div style="color:#52606d">Last updated</div><div style="font-weight:600">[DATE] · before discharge</div>
+<div style="color:#52606d">Lethal means discussion</div><div style="font-weight:600;color:#7a3300">Not documented</div>
+<div style="color:#52606d">Support contact named</div><div style="font-weight:600">Yes</div>
+</div>
+<button style="margin-top:16px;width:100%;min-height:44px;border:1px solid #9aa8b8;border-radius:8px;background:#ffffff;color:#1f2933;font-size:14px;font-weight:600">Open safety plan</button>
+</div>
+
+</div>
+</section>
+
+<!-- Timeline -->
+<section style="background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:24px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px">Recent care timeline</h2>
+<div style="overflow-x:auto;margin-top:16px">
+<div style="display:table;width:100%;min-width:720px;border-collapse:collapse;font-size:14px">
+<div style="display:table-header-group">
+<div style="display:table-row;text-align:left;color:#52606d;font-size:12px;text-transform:uppercase;letter-spacing:0.6px">
+<div style="display:table-cell;padding:8px 12px;border-bottom:1px solid #d5dbe3">When</div>
+<div style="display:table-cell;padding:8px 12px;border-bottom:1px solid #d5dbe3">Event</div>
+<div style="display:table-cell;padding:8px 12px;border-bottom:1px solid #d5dbe3">Setting</div>
+<div style="display:table-cell;padding:8px 12px;border-bottom:1px solid #d5dbe3">Signal</div>
+</div>
+</div>
+<div style="display:table-row-group">
+<sc-for list="{{timeline}}" as="t" hint-placeholder-count="6">
+<div style="display:table-row">
+<div style="display:table-cell;padding:12px;border-bottom:1px solid #e4e8ee;white-space:nowrap;color:#3e4c59">{{t.when}}</div>
+<div style="display:table-cell;padding:12px;border-bottom:1px solid #e4e8ee;font-weight:500">{{t.event}}</div>
+<div style="display:table-cell;padding:12px;border-bottom:1px solid #e4e8ee;color:#3e4c59">{{t.setting}}</div>
+<div class="{{t.signalClass}}">{{t.signal}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Governance footer -->
+<section style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 360px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:20px 24px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Audit trail</div>
+<div style="font-size:13px;color:#3e4c59;margin-top:8px;line-height:1.6">Flag generated · [TIMESTAMP]<br>Viewed by [USER] · [TIMESTAMP]<br>Every view, confirm, dismiss and override is logged with user and reason.</div>
+</div>
+<div style="flex:1 1 360px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:20px 24px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Model transparency</div>
+<div style="font-size:13px;color:#3e4c59;margin-top:8px;line-height:1.6">Model version [VERSION] · last validated [DATE]<br>Performance monitored across age, sex, race, rurality and era of service.<br><a href="#">View model card</a></div>
+</div>
+<div style="flex:1 1 360px;background:#ffffff;border:1px solid #d5dbe3;border-radius:10px;padding:20px 24px">
+<div style="font-size:12px;color:#52606d;text-transform:uppercase;letter-spacing:0.6px">Access</div>
+<div style="font-size:13px;color:#3e4c59;margin-top:8px;line-height:1.6">Role-based access: treating clinicians and designated reviewers only. Mental health and substance use record segments follow applicable VA and federal privacy rules.</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tag = {
+      high: { weight: 'Strong signal', tagColor: '#7a3300', tagBg: '#fff0d9' },
+      mid: { weight: 'Moderate signal', tagColor: '#0b3d6b', tagBg: '#e8f1fb' },
+      low: { weight: 'Supporting signal', tagColor: '#3e4c59', tagBg: '#eceff3' }
+    };
+    const flags = [
+      { ...tag.high, type: 'Care transition', title: 'Discharged from inpatient mental health unit 9 days ago', detail: 'The weeks after discharge are a recognized high-risk window. Follow-up visit has not yet occurred.', source: 'Inpatient discharge summary', when: '9 days ago' },
+      { ...tag.high, type: 'Structured screen', title: 'Positive suicide-ideation item on depression screen', detail: 'Standard screening item answered above threshold. Full suicide risk assessment not yet recorded after this result.', source: 'Screening flowsheet', when: '12 days ago' },
+      { ...tag.mid, type: 'Engagement', title: 'Two consecutive mental health appointments missed', detail: 'Both visits were scheduled after discharge. No reschedule request on file.', source: 'Scheduling record', when: 'Last 5 days' },
+      { ...tag.mid, type: 'Note-derived', title: 'Hopelessness language in two recent clinical notes', detail: 'Language detected by text analysis. Reviewer should read the original notes; the tool shows locations, not conclusions.', source: 'Progress notes (2)', when: '14 and 20 days ago' },
+      { ...tag.low, type: 'Social context', title: 'Recent housing instability noted', detail: 'Social work screen indicates risk of losing housing. Linked referral is open.', source: 'Social work screen', when: '3 weeks ago' },
+      { ...tag.low, type: 'Outreach', title: 'Two caring-contact messages unanswered', detail: 'Texts sent after discharge have no reply. This alone is not treated as a risk signal.', source: 'Outreach log', when: 'Last 7 days' }
+    ];
+    const domains = [
+      { name: 'Self-directed harm', note: '6 signals · review pending', level: 'Elevated', color: '#7a3300', bg: '#fff7ea' },
+      { name: 'Harm to others', note: 'No signals in last 12 months', level: 'None flagged', color: '#3e4c59', bg: '#ffffff' },
+      { name: 'Overdose / substance risk', note: '1 signal · prescription history', level: 'Watch', color: '#0b3d6b', bg: '#f1f7fd' }
+    ];
+    const steps = [
+      { text: 'Contact patient today and complete a full suicide risk assessment' },
+      { text: 'Reschedule missed mental health visit within 7 days' },
+      { text: 'Document lethal means safety counseling' },
+      { text: 'Review safety plan with patient and named support person' },
+      { text: 'Coordinate with social work on housing referral' }
+    ];
+    const timeline = [
+      { when: '5 days ago', event: 'Mental health follow-up missed', setting: 'Outpatient', signal: 'Engagement', color: '#0b3d6b' },
+      { when: '7 days ago', event: 'Caring-contact text sent, no reply', setting: 'Outreach', signal: 'Supporting', color: '#3e4c59' },
+      { when: '9 days ago', event: 'Discharged from inpatient mental health unit', setting: 'Inpatient', signal: 'Strong', color: '#7a3300' },
+      { when: '12 days ago', event: 'Depression screen with positive ideation item', setting: 'Inpatient', signal: 'Strong', color: '#7a3300' },
+      { when: '14 days ago', event: 'Progress note with hopelessness language', setting: 'Inpatient', signal: 'Moderate', color: '#0b3d6b' },
+      { when: '3 weeks ago', event: 'Social work screen: housing instability', setting: 'Social work', signal: 'Supporting', color: '#3e4c59' }
+    ];
+    const toneOf = c => ({ '#7a3300': 'high', '#0b3d6b': 'mid', '#3e4c59': 'low' })[c];
+    flags.forEach(f => {
+      f.tagClass = `tag tag-${toneOf(f.tagColor)}`;
+    });
+    domains.forEach(d => {
+      const tone = toneOf(d.color);
+      d.rowClass = `dom dom-${tone}`;
+      d.levelClass = `lvl tone-${tone}`;
+    });
+    timeline.forEach(t => {
+      t.signalClass = `sig tone-${toneOf(t.color)}`;
+    });
+    return { flags, domains, steps, timeline };
+  }
+}
+</script>
+</body>
+</html>
